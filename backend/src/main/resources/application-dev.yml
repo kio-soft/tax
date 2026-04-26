@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    # H2 内存库（零配置）：
+    # url: jdbc:h2:mem:nrtdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    # driver-class-name: org.h2.Driver
+    # username: sa
+    # password:
+
+    # MySQL：characterEncoding 必须是 Java 字符集名(UTF-8)，不是 MySQL 字符集名(utf8mb4)
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:tax}?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data-mysql.sql
+      continue-on-error: true
+  # h2:
+  #   console:
+  #     enabled: true
+  #     path: /h2-console

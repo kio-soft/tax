@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+.idea/
+.vscode/
+*.local
+.DS_Store
+npm-debug.log*

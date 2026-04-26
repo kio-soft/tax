@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: nrt-backend
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: nrt-tax-system-jwt-secret-key-please-change-in-production-2026-min-256bit
+    expire-minutes: 720
+  cors:
+    allowed-origins: "*"
+
+logging:
+  level:
+    root: INFO
+    com.tax: DEBUG
+    org.hibernate.SQL: DEBUG
